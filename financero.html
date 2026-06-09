@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Financeiro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Controle Financeiro</h1>
+</header>
+
+<nav>
+  <a href="dashboard.html">Início</a>
+  <a href="fazenda.html">Dados da Fazenda</a>
+  <a href="financeiro.html">Financeiro</a>
+  <a href="safras.html">Safras</a>
+  <a href="precos.html">Preço dos Grãos</a>
+  <a href="sustentabilidade.html">Sustentabilidade</a>
+</nav>
+
+<section>
+  <div class="caixa">
+    <h2>Entradas e Saídas do Mês</h2>
+
+    <input id="entrada" type="number" placeholder="Quanto entrou este mês em R$">
+    <input id="saida" type="number" placeholder="Quanto saiu este mês em R$">
+
+    <button onclick="calcularFinanceiro()">Calcular Lucro</button>
+
+    <h2 id="resultado"></h2>
+  </div>
+</section>
+
+<script src="js/script.js"></script>
+</body>
+</html>
+

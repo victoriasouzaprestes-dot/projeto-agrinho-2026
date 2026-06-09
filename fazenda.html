@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Dados da Fazenda</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Dados da Fazenda</h1>
+</header>
+
+<nav>
+  <a href="dashboard.html">Início</a>
+  <a href="fazenda.html">Dados da Fazenda</a>
+  <a href="financeiro.html">Financeiro</a>
+  <a href="safras.html">Safras</a>
+  <a href="precos.html">Preço dos Grãos</a>
+  <a href="sustentabilidade.html">Sustentabilidade</a>
+</nav>
+
+<section>
+  <div class="caixa">
+    <h2>Cadastrar Informações da Propriedade</h2>
+
+    <input id="area" type="number" placeholder="Área total em hectares">
+    <input id="preservada" type="number" placeholder="Área preservada em hectares">
+
+    <select id="solo">
+      <option value="">Tipo de solo</option>
+      <option value="argiloso">Argiloso</option>
+      <option value="arenoso">Arenoso</option>
+      <option value="humoso">Humoso</option>
+    </select>
+
+    <button onclick="salvarFazenda()">Salvar Dados</button>
+  </div>
+</section>
+
+<script src="js/script.js"></script>
+</body>
+</html>
+

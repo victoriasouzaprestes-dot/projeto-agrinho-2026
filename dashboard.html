@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel - AgroGestão</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="carregarDashboard()">
+
+<header>
+  <h1>Painel da Fazenda</h1>
+</header>
+
+<nav>
+  <a href="dashboard.html">Início</a>
+  <a href="fazenda.html">Dados da Fazenda</a>
+  <a href="financeiro.html">Financeiro</a>
+  <a href="safras.html">Safras</a>
+  <a href="precos.html">Preço dos Grãos</a>
+  <a href="sustentabilidade.html">Sustentabilidade</a>
+</nav>
+
+<section>
+  <div class="cards">
+    <div class="card">
+      <h3>Produtor</h3>
+      <p class="valor" id="nomeProdutor"></p>
+    </div>
+
+    <div class="card">
+      <h3>Fazenda</h3>
+      <p class="valor" id="nomeFazenda"></p>
+    </div>
+
+    <div class="card">
+      <h3>Cidade</h3>
+      <p class="valor" id="cidade"></p>
+    </div>
+
+    <div class="card">
+      <h3>Área Total</h3>
+      <p class="valor"><span id="areaTotal"></span> ha</p>
+    </div>
+
+    <div class="card">
+      <h3>Lucro do Mês</h3>
+      <p class="valor">R$ <span id="lucro"></span></p>
+    </div>
+  </div>
+</section>
+
+<footer>Projeto Agrinho 2026</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
+

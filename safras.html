@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Safras</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Escolha da Safra</h1>
+</header>
+
+<nav>
+  <a href="dashboard.html">Início</a>
+  <a href="fazenda.html">Dados da Fazenda</a>
+  <a href="financeiro.html">Financeiro</a>
+  <a href="safras.html">Safras</a>
+  <a href="precos.html">Preço dos Grãos</a>
+  <a href="sustentabilidade.html">Sustentabilidade</a>
+</nav>
+
+<section>
+  <div class="caixa">
+    <h2>Qual grão plantar?</h2>
+
+    <select id="tipoSolo">
+      <option value="">Escolha o tipo de solo</option>
+      <option value="argiloso">Solo argiloso</option>
+      <option value="arenoso">Solo arenoso</option>
+      <option value="humoso">Solo humoso</option>
+    </select>
+
+    <button onclick="recomendarSafra()">Ver recomendação</button>
+
+    <h2 id="sugestao"></h2>
+  </div>
+</section>
+
+<script src="js/script.js"></script>
+</body>
+</html>
+
