@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AgroGestão Sustentável</title>
 
   <style>
@@ -19,14 +19,14 @@
     }
 
     header {
-      background: linear-gradient(135deg, #2e7d32, #8bc34a);
+      background: linear-gradient(135deg, #1b5e20, #8bc34a);
       color: white;
-      padding: 40px 20px;
+      padding: 35px 20px;
       text-align: center;
     }
 
     header h1 {
-      font-size: 38px;
+      font-size: 36px;
       margin-bottom: 10px;
     }
 
@@ -39,12 +39,49 @@
     nav a {
       color: white;
       text-decoration: none;
-      margin: 0 15px;
+      margin: 0 12px;
       font-weight: bold;
     }
 
     section {
-      padding: 40px 8%;
+      padding: 35px 8%;
+    }
+
+    .caixa {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px #00000022;
+      margin-bottom: 25px;
+    }
+
+    .formulario {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    input, select {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #1b5e20;
     }
 
     .cards {
@@ -68,17 +105,17 @@
     }
 
     .valor {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: bold;
       color: #4caf50;
     }
 
-    .sobre {
-      background: white;
-      border-radius: 15px;
-      padding: 30px;
-      box-shadow: 0 4px 12px #00000022;
-      line-height: 1.6;
+    .positivo {
+      color: #2e7d32;
+    }
+
+    .negativo {
+      color: #c62828;
     }
 
     table {
@@ -92,7 +129,7 @@
     }
 
     th, td {
-      padding: 15px;
+      padding: 14px;
       text-align: center;
       border-bottom: 1px solid #ddd;
     }
@@ -102,19 +139,8 @@
       color: white;
     }
 
-    .sustentavel {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin-top: 25px;
-    }
-
-    .item {
-      background: #ffffff;
-      padding: 25px;
-      border-left: 8px solid #4caf50;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px #00000022;
+    .oculto {
+      display: none;
     }
 
     footer {
@@ -123,21 +149,6 @@
       text-align: center;
       padding: 20px;
       margin-top: 40px;
-    }
-
-    button {
-      margin-top: 20px;
-      padding: 12px 25px;
-      background: #2e7d32;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    button:hover {
-      background: #1b5e20;
     }
   </style>
 </head>
@@ -150,127 +161,195 @@
   </header>
 
   <nav>
+    <a href="#login">Login</a>
     <a href="#painel">Painel</a>
-    <a href="#safras">Safras</a>
-    <a href="#sustentabilidade">Sustentabilidade</a>
-    <a href="#sobre">Sobre</a>
+    <a href="#lancamentos">Lançamentos</a>
   </nav>
 
-  <section id="sobre">
-    <div class="sobre">
-      <h2>Sobre o Projeto</h2>
-      <p>
-        O AgroGestão Sustentável é um site criado para ajudar produtores rurais a acompanharem
-        informações importantes da fazenda, como produção, entrada e saída de dinheiro, preço da saca,
-        área plantada e práticas sustentáveis.
-      </p>
-      <p>
-        A ideia é mostrar que tecnologia, agricultura e meio ambiente podem caminhar juntos.
-      </p>
+  <section id="login">
+    <div class="caixa">
+      <h2>Login do Produtor Rural</h2>
+      <p>Cadastre-se para acessar o painel de gerenciamento da sua fazenda.</p>
+
+      <div class="formulario">
+        <input type="text" id="nomeProdutor" placeholder="Nome do produtor">
+        <input type="text" id="nomeFazenda" placeholder="Nome da fazenda">
+        <input type="email" id="emailProdutor" placeholder="E-mail">
+        <input type="password" id="senhaProdutor" placeholder="Senha">
+      </div>
+
+      <button onclick="entrarSistema()">Cadastrar e Entrar</button>
+      <p id="boasVindas"></p>
     </div>
   </section>
 
-  <section id="painel">
+  <section id="painel" class="oculto">
     <h2>Painel da Fazenda</h2>
 
     <div class="cards">
       <div class="card">
-        <h3>Área da Fazenda</h3>
-        <p class="valor">120 ha</p>
-        <p>Hectares produtivos</p>
+        <h3>Produtor</h3>
+        <p class="valor" id="cardProdutor">---</p>
       </div>
 
       <div class="card">
-        <h3>Entrada Mensal</h3>
-        <p class="valor">R$ 85.000</p>
-        <p>Venda de grãos</p>
+        <h3>Fazenda</h3>
+        <p class="valor" id="cardFazenda">---</p>
       </div>
 
       <div class="card">
-        <h3>Saída Mensal</h3>
-        <p class="valor">R$ 42.000</p>
-        <p>Custos de produção</p>
+        <h3>Área Total</h3>
+        <p class="valor" id="cardArea">0 ha</p>
       </div>
 
       <div class="card">
         <h3>Lucro Estimado</h3>
-        <p class="valor">R$ 43.000</p>
-        <p>Resultado do mês</p>
+        <p class="valor" id="cardLucro">R$ 0,00</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lancamentos" class="oculto">
+    <div class="caixa">
+      <h2>Lançamento de Dados da Fazenda</h2>
+      <p>O produtor pode informar os dados da produção, custos e venda.</p>
+
+      <div class="formulario">
+        <input type="number" id="area" placeholder="Área da fazenda em hectares">
+
+        <select id="cultura">
+          <option value="">Selecione a cultura</option>
+          <option value="Soja">Soja</option>
+          <option value="Milho">Milho</option>
+          <option value="Trigo">Trigo</option>
+          <option value="Feijão">Feijão</option>
+          <option value="Café">Café</option>
+        </select>
+
+        <input type="number" id="sacas" placeholder="Quantidade de sacas">
+        <input type="number" id="precoSaca" placeholder="Preço da saca em R$">
+        <input type="number" id="saida" placeholder="Gastos da fazenda em R$">
+      </div>
+
+      <button onclick="calcularFazenda()">Lançar Dados</button>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Entrada</h3>
+        <p class="valor" id="entrada">R$ 0,00</p>
+      </div>
+
+      <div class="card">
+        <h3>Saída</h3>
+        <p class="valor negativo" id="saidaCard">R$ 0,00</p>
+      </div>
+
+      <div class="card">
+        <h3>Resultado</h3>
+        <p class="valor" id="resultado">R$ 0,00</p>
+      </div>
+
+      <div class="card">
+        <h3>Produção por Hectare</h3>
+        <p class="valor" id="producaoHectare">0 sacas/ha</p>
       </div>
     </div>
 
-    <button onclick="mostrarMensagem()">Ver dica sustentável</button>
-    <p id="mensagem"></p>
-  </section>
-
-  <section id="safras">
-    <h2>Safras em Alta</h2>
+    <h2>Histórico de Lançamentos</h2>
 
     <table>
-      <tr>
-        <th>Produto</th>
-        <th>Preço da Saca</th>
-        <th>Produção Estimada</th>
-        <th>Status</th>
-      </tr>
+      <thead>
+        <tr>
+          <th>Cultura</th>
+          <th>Área</th>
+          <th>Sacas</th>
+          <th>Preço/Saca</th>
+          <th>Entrada</th>
+          <th>Saída</th>
+          <th>Lucro</th>
+        </tr>
+      </thead>
 
-      <tr>
-        <td>Soja</td>
-        <td>R$ 128,00</td>
-        <td>3.200 sacas</td>
-        <td>Em alta</td>
-      </tr>
-
-      <tr>
-        <td>Milho</td>
-        <td>R$ 62,00</td>
-        <td>2.600 sacas</td>
-        <td>Estável</td>
-      </tr>
-
-      <tr>
-        <td>Trigo</td>
-        <td>R$ 74,00</td>
-        <td>1.800 sacas</td>
-        <td>Boa procura</td>
-      </tr>
+      <tbody id="tabelaLancamentos"></tbody>
     </table>
   </section>
 
-  <section id="sustentabilidade">
-    <h2>Indicadores Sustentáveis</h2>
-
-    <div class="sustentavel">
-      <div class="item">
-        <h3>Uso de Água</h3>
-        <p>Irrigação controlada para evitar desperdício.</p>
-      </div>
-
-      <div class="item">
-        <h3>Energia Solar</h3>
-        <p>Uso de placas solares para reduzir custos e impactos ambientais.</p>
-      </div>
-
-      <div class="item">
-        <h3>Área Preservada</h3>
-        <p>20 hectares destinados à preservação ambiental.</p>
-      </div>
-
-      <div class="item">
-        <h3>Solo Saudável</h3>
-        <p>Rotação de culturas para manter a fertilidade do solo.</p>
-      </div>
-    </div>
-  </section>
-
   <footer>
-    <p>Projeto Agrinho 2026 - Desenvolvido em HTML, CSS e JavaScript</p>
+    <p>Projeto Agrinho 2026 - AgroGestão Sustentável</p>
   </footer>
 
   <script>
-    function mostrarMensagem() {
-      document.getElementById("mensagem").innerHTML =
-        "Dica: usar sensores de umidade no solo ajuda a economizar água e melhora a produção!";
+    function entrarSistema() {
+      let nome = document.getElementById("nomeProdutor").value;
+      let fazenda = document.getElementById("nomeFazenda").value;
+      let email = document.getElementById("emailProdutor").value;
+      let senha = document.getElementById("senhaProdutor").value;
+
+      if (nome === "" || fazenda === "" || email === "" || senha === "") {
+        alert("Preencha todos os campos para continuar!");
+        return;
+      }
+
+      document.getElementById("boasVindas").innerHTML =
+        "Bem-vindo, " + nome + "! Cadastro realizado com sucesso.";
+
+      document.getElementById("cardProdutor").innerHTML = nome;
+      document.getElementById("cardFazenda").innerHTML = fazenda;
+
+      document.getElementById("painel").classList.remove("oculto");
+      document.getElementById("lancamentos").classList.remove("oculto");
+
+      window.location.href = "#painel";
+    }
+
+    function calcularFazenda() {
+      let area = Number(document.getElementById("area").value);
+      let cultura = document.getElementById("cultura").value;
+      let sacas = Number(document.getElementById("sacas").value);
+      let precoSaca = Number(document.getElementById("precoSaca").value);
+      let saida = Number(document.getElementById("saida").value);
+
+      if (area <= 0 || cultura === "" || sacas <= 0 || precoSaca <= 0 || saida < 0) {
+        alert("Preencha os dados corretamente!");
+        return;
+      }
+
+      let entrada = sacas * precoSaca;
+      let lucro = entrada - saida;
+      let producaoPorHectare = sacas / area;
+
+      document.getElementById("cardArea").innerHTML = area + " ha";
+      document.getElementById("entrada").innerHTML = "R$ " + entrada.toFixed(2);
+      document.getElementById("saidaCard").innerHTML = "R$ " + saida.toFixed(2);
+      document.getElementById("resultado").innerHTML = "R$ " + lucro.toFixed(2);
+      document.getElementById("cardLucro").innerHTML = "R$ " + lucro.toFixed(2);
+      document.getElementById("producaoHectare").innerHTML =
+        producaoPorHectare.toFixed(2) + " sacas/ha";
+
+      if (lucro >= 0) {
+        document.getElementById("resultado").className = "valor positivo";
+        document.getElementById("cardLucro").className = "valor positivo";
+      } else {
+        document.getElementById("resultado").className = "valor negativo";
+        document.getElementById("cardLucro").className = "valor negativo";
+      }
+
+      let tabela = document.getElementById("tabelaLancamentos");
+
+      let linha = `
+        <tr>
+          <td>${cultura}</td>
+          <td>${area} ha</td>
+          <td>${sacas}</td>
+          <td>R$ ${precoSaca.toFixed(2)}</td>
+          <td>R$ ${entrada.toFixed(2)}</td>
+          <td>R$ ${saida.toFixed(2)}</td>
+          <td>R$ ${lucro.toFixed(2)}</td>
+        </tr>
+      `;
+
+      tabela.innerHTML += linha;
     }
   </script>
 
